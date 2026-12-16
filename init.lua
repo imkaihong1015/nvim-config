@@ -4,6 +4,14 @@ vim.pack.add({
     "https://github.com/MunifTanjim/nui.nvim",
 })
 
+local ruff_venv = vim.fn.stdpath("data") .. "/ruff-venv"
+local ruff_bin = ruff_venv .. "/bin/ruff"
+if vim.fn.executable(ruff_bin) == 0 then
+  vim.notify("Setting up ruff venv...", vim.log.levels.INFO)
+  vim.fn.system({ "python3", "-m", "venv", ruff_venv })
+  vim.fn.system({ ruff_venv .. "/bin/pip", "install", "ruff" })
+end
+
 -- Show the actual line number on the current line
 vim.opt.number = true
 
